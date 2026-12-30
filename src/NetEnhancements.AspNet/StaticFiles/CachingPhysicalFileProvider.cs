@@ -14,7 +14,7 @@ namespace NetEnhancements.AspNet.StaticFiles
     public class CachingPhysicalFileProvider : IFileProvider
     {
         private readonly string _root;
-        private readonly IMemoryCache _memoryCache;
+        private readonly MemoryCache _memoryCache;
         private readonly int _maxFileSize;
         private readonly TimeSpan _slidingExpiration;
 
@@ -69,6 +69,8 @@ namespace NetEnhancements.AspNet.StaticFiles
             
             _slidingExpiration = options.Expiration;
         }
+
+        internal int CachedEntryCount => _memoryCache.Count;
 
         private string? GetFullPath(string path)
         {
@@ -141,7 +143,7 @@ namespace NetEnhancements.AspNet.StaticFiles
                 _memoryCache.Set(cacheKey, cachedFileInfo, new MemoryCacheEntryOptions
                 {
                     SlidingExpiration = _slidingExpiration,
-                    Size = cachedFileInfo.Length,
+                    Size = cachedFileInfo.CacheSize,
                 });
             }
 
