@@ -20,6 +20,16 @@
         long Length,
         bool DataCacheable)
     {
+        /// <summary>
+        /// Rough memory use of the cached entry's objects, on top of its strings.
+        /// </summary>
+        private const int EntryOverhead = 512;
+
+        /// <summary>
+        /// Approximate memory use in bytes of this metadata, without the file's data. Never zero, so files that don't exist count towards the cache limit too.
+        /// </summary>
+        public long CacheSize => EntryOverhead + sizeof(char) * (long)(Name.Length + PhysicalPath.Length + 2 * SubPath.Length);
+
         public static PhysicalFileInfo FromFileInfo(FileInfo fileInfo, string subPath, int maxFileSize) => new(
             fileInfo.Exists,
             fileInfo.Name,

@@ -13,4 +13,7 @@
     <ProjectReference Include="..\NetEnhancements.Util\NetEnhancements.Util.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="NetEnhancements.AspNet.Tests" />
+  </ItemGroup>
 </Project>
